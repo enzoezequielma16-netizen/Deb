@@ -1,0 +1,127 @@
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>D & B — E.Z.E.Q.U.I.E.L</title>
+<style>
+body {
+    margin: 0;
+    background: #0a0a0a;
+    color: #00ffcc;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+#screen {
+    text-align: center;
+}
+button {
+    background: black;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+input {
+    background: black;
+    color: #00ffcc;
+    border: 1px solid #00ffcc;
+    padding: 10px;
+    text-align: center;
+}
+.canvas {
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div id="screen">
+    <h1>D & B SYSTEM</h1>
+    <p>Acesso restrito</p>
+    <button onclick="openFiles()">Abrir arquivos</button>
+</div>
+
+<script>
+function openFiles() {
+    document.getElementById('screen').innerHTML = `
+        <h2>Arquivos</h2>
+        <button onclick="openFile()">e.z.e.q.u.i.e.l-ia</button>
+    `;
+}
+
+function openFile() {
+    document.getElementById('screen').innerHTML = `
+        <p>Digite o código:</p>
+        <input id="code" maxlength="4">
+        <br><br>
+        <button onclick="checkCode()">Confirmar</button>
+    `;
+}
+
+function checkCode() {
+    const code = document.getElementById('code').value;
+    if (code === "1234") {
+        startAnimation();
+    } else {
+        alert("Código incorreto");
+    }
+}
+
+function startAnimation() {
+    document.getElementById('screen').innerHTML = `<canvas id="canvas" width="300" height="300"></canvas>`;
+
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    let x1 = 50;
+    let x2 = 250;
+    let y = 150;
+    let merged = false;
+
+    function draw() {
+        ctx.clearRect(0, 0, 300, 300);
+
+        if (!merged) {
+            ctx.fillStyle = 'green';
+            ctx.beginPath();
+            ctx.arc(x1, y, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(x2, y, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            x1 += 1;
+            x2 -= 1;
+
+            if (Math.abs(x1 - x2) < 5) {
+                merged = true;
+                setTimeout(endGame, 1500);
+            }
+        } else {
+            ctx.fillStyle = 'purple';
+            ctx.beginPath();
+            ctx.arc(150, 150, 20, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+}
+
+function endGame() {
+    document.getElementById('screen').innerHTML = `
+        <h2>E.Z.E.Q.U.I.E.L ATIVADO</h2>
+    `;
+
+    setTimeout(() => {
+        document.body.innerHTML = "";
+    }, 3000);
+}
+</script>
+</body>
+</html>
